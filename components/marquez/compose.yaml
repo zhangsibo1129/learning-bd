@@ -1,0 +1,49 @@
+name: marquez-lab
+
+services:
+  db:
+    image: postgres:16
+    container_name: marquez-db
+    environment:
+      POSTGRES_USER: marquez
+      POSTGRES_PASSWORD: marquez
+      POSTGRES_DB: marquez
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marquez -d marquez"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - marquez_db:/var/lib/postgresql/data
+
+  api:
+    image: marquezproject/marquez:latest
+    container_name: marquez-api
+    environment:
+      MARQUEZ_PORT: "5000"
+      MARQUEZ_ADMIN_PORT: "5001"
+      # 镜像内 marquez.dev.yml 使用 POSTGRES_HOST / POSTGRES_PORT 拼接 JDBC URL
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      SEARCH_ENABLED: "false"   # 本实验不接 OpenSearch 搜索后端
+    ports:
+      - "15001:5000"   # API（宿主 5000 被 macOS AirPlay 占用）
+      - "15002:5001"   # Admin / healthcheck
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    image: marquezproject/marquez-web:latest
+    container_name: marquez-web
+    environment:
+      MARQUEZ_HOST: api
+      MARQUEZ_PORT: "5000"
+      WEB_PORT: "3000"
+    ports:
+      - "13010:3000"   # UI（宿主 3000 常被其他工具占用）
+    depends_on:
+      - api
+
+volumes:
+  marquez_db:
