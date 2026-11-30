@@ -1,0 +1,20 @@
+{"index":{"_id":"1"}}
+{"name":"张伟","dept":"engineering","title":"backend engineer","salary":28000,"hired":"2019-03-11","city":"beijing","skills":["java","mysql"]}
+{"index":{"_id":"2"}}
+{"name":"李娜","dept":"engineering","title":"frontend engineer","salary":24000,"hired":"2020-07-01","city":"shanghai","skills":["vue","typescript"]}
+{"index":{"_id":"3"}}
+{"name":"王强","dept":"data","title":"data engineer","salary":26000,"hired":"2018-11-20","city":"beijing","skills":["python","flink"]}
+{"index":{"_id":"4"}}
+{"name":"刘洋","dept":"data","title":"data analyst","salary":18000,"hired":"2021-05-09","city":"hangzhou","skills":["sql","bi"]}
+{"index":{"_id":"5"}}
+{"name":"陈静","dept":"product","title":"product manager","salary":25000,"hired":"2017-09-15","city":"shenzhen","skills":["prd","ux"]}
+{"index":{"_id":"6"}}
+{"name":"赵磊","dept":"engineering","title":"site reliability engineer","salary":30000,"hired":"2016-02-28","city":"beijing","skills":["kubernetes","linux"]}
+{"index":{"_id":"7"}}
+{"name":"孙悦","dept":"design","title":"product designer","salary":17000,"hired":"2022-04-18","city":"shanghai","skills":["figma","ui"]}
+{"index":{"_id":"8"}}
+{"name":"周杰","dept":"data","title":"data scientist","salary":32000,"hired":"2019-12-03","city":"hangzhou","skills":["python","machine learning"]}
+{"index":{"_id":"9"}}
+{"name":"吴敏","dept":"engineering","title":"backend engineer","salary":22000,"hired":"2023-01-16","city":"chengdu","skills":["golang","redis"]}
+{"index":{"_id":"10"}}
+{"name":"郑爽","dept":"operations","title":"ops engineer","salary":15000,"hired":"2020-10-30","city":"wuhan","skills":["shell","sql"]}
