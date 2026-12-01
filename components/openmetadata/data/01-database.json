@@ -1,0 +1,5 @@
+{
+  "name": "equipment",
+  "displayName": "设备平台库",
+  "service": "equipment_platform_pg"
+}

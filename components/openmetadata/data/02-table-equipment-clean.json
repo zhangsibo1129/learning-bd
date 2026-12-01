@@ -1,0 +1,14 @@
+{
+  "name": "equipment_clean",
+  "displayName": "设备清洗表",
+  "description": "Flink 清洗后的设备明细，过滤异常温度",
+  "databaseSchema": "equipment_platform_pg.equipment.public",
+  "tableType": "Regular",
+  "columns": [
+    {"name": "equipment_id", "dataType": "VARCHAR", "dataLength": 32, "description": "设备唯一编号"},
+    {"name": "name", "dataType": "VARCHAR", "dataLength": 128, "description": "设备名称"},
+    {"name": "factory_id", "dataType": "VARCHAR", "dataLength": 32, "description": "所属工厂编号"},
+    {"name": "status", "dataType": "VARCHAR", "dataLength": 32, "description": "运行状态"},
+    {"name": "temperature", "dataType": "DOUBLE", "description": "最近温度"}
+  ]
+}

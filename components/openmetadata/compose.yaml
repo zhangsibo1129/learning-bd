@@ -1,0 +1,103 @@
+name: openmetadata-lab
+
+services:
+  metadata-db:
+    image: postgres:16
+    container_name: openmetadata-db
+    environment:
+      POSTGRES_USER: openmetadata_user
+      POSTGRES_PASSWORD: openmetadata_password
+      POSTGRES_DB: openmetadata_db
+    ports:
+      - "127.0.0.1:15432:5432"
+    volumes:
+      - om_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openmetadata_user -d openmetadata_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  metadata-search:
+    image: opensearchproject/opensearch:2.13.0
+    container_name: openmetadata-search
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "127.0.0.1:19300:9200"
+    volumes:
+      - om_search:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  metadata-server:
+    image: openmetadata/server:1.13.7
+    container_name: openmetadata-server
+    depends_on:
+      metadata-db:
+        condition: service_healthy
+      metadata-search:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18585:8585"
+      - "127.0.0.1:18586:8586"
+    # 镜像 ENTRYPOINT 是 /bin/bash，需要显式用 bash -c；
+    # 首次启动必须先执行数据库迁移，否则 Flowable 表不存在，服务会直接退出。
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - ./bootstrap/openmetadata-ops.sh migrate && ./bin/openmetadata-server-start.sh conf/openmetadata.yaml
+    environment:
+      OPENMETADATA_HEAP_OPTS: -Xms1g -Xmx2g
+      DB_DRIVER: postgresql
+      DB_DRIVER_CLASS: org.postgresql.Driver
+      DB_SCHEME: postgresql
+      DB_HOST: metadata-db
+      DB_PORT: 5432
+      DB_USER: openmetadata_user
+      DB_USER_PASSWORD: openmetadata_password
+      OM_DATABASE: openmetadata_db
+      DB_PARAMS: useSSL=false&serverTimezone=UTC
+      SERVER_PORT: 8585
+      SERVER_ADMIN_PORT: 8586
+      LOG_LEVEL: INFO
+      OPENMETADATA_CLUSTER_NAME: openmetadata
+      SEARCH_TYPE: opensearch
+      ELASTICSEARCH_HOST: metadata-search
+      ELASTICSEARCH_PORT: 9200
+      ELASTICSEARCH_SCHEME: http
+      ELASTICSEARCH_CLUSTER_ALIAS: openmetadata
+      ELASTICSEARCH_INDEX_MAPPING_LANG: EN
+      AUTHORIZER_ADMIN_PRINCIPALS: "[admin]"
+      AUTHORIZER_PRINCIPAL_DOMAIN: open-metadata.org
+      AUTHENTICATION_PROVIDER: basic
+      AUTHENTICATION_PUBLIC_KEYS: "[http://localhost:8585/api/v1/system/config/jwks]"
+      AUTHENTICATION_AUTHORITY: http://localhost:8585
+      AUTHENTICATION_CLIENT_ID: open-metadata
+      AUTHENTICATION_CALLBACK_URL: http://localhost:18585/callback
+      PIPELINE_SERVICE_CLIENT_ENABLED: "false"
+      PIPELINE_SERVICE_CLIENT_CLASS_NAME: org.openmetadata.service.clients.pipeline.noop.NoopClient
+    healthcheck:
+      # 镜像内没有 curl，用 bash 的 /dev/tcp 检查 Jetty 是否已监听端口
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8585"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 120s
+    restart: unless-stopped
+
+volumes:
+  om_db:
+  om_search:

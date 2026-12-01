@@ -1,0 +1,19 @@
+{
+  "name": "equipment_platform_pg",
+  "displayName": "设备管理平台业务库",
+  "description": "制造企业设备管理平台 PostgreSQL，供本实验登记数据资产",
+  "serviceType": "Postgres",
+  "connection": {
+    "config": {
+      "type": "Postgres",
+      "hostPort": "host.docker.internal:5432",
+      "username": "etl",
+      "authType": {
+        "password": "etl"
+      },
+      "database": "equipment",
+      "ingestAllDatabases": false,
+      "sslMode": "disable"
+    }
+  }
+}

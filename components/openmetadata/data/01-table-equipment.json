@@ -1,0 +1,15 @@
+{
+  "name": "equipment",
+  "displayName": "设备",
+  "description": "设备主数据，一条记录代表一台生产设备",
+  "databaseSchema": "equipment_platform_pg.equipment.public",
+  "tableType": "Regular",
+  "columns": [
+    {"name": "equipment_id", "dataType": "VARCHAR", "dataLength": 32, "description": "设备唯一编号"},
+    {"name": "name", "dataType": "VARCHAR", "dataLength": 128, "description": "设备名称"},
+    {"name": "model", "dataType": "VARCHAR", "dataLength": 64, "description": "设备型号"},
+    {"name": "factory_id", "dataType": "VARCHAR", "dataLength": 32, "description": "所属工厂编号"},
+    {"name": "status", "dataType": "VARCHAR", "dataLength": 32, "description": "运行状态：RUNNING/IDLE/FAULT/MAINTENANCE"},
+    {"name": "purchase_cost", "dataType": "DECIMAL", "dataLength": 12, "description": "采购成本，敏感字段"}
+  ]
+}

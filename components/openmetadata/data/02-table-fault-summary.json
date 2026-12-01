@@ -1,0 +1,12 @@
+{
+  "name": "equipment_fault_summary",
+  "displayName": "设备故障汇总",
+  "description": "按工厂聚合的设备数量与故障数量",
+  "databaseSchema": "equipment_platform_pg.equipment.public",
+  "tableType": "Regular",
+  "columns": [
+    {"name": "factory_id", "dataType": "VARCHAR", "dataLength": 32, "description": "所属工厂编号"},
+    {"name": "equipment_count", "dataType": "BIGINT", "description": "设备总数"},
+    {"name": "fault_count", "dataType": "BIGINT", "description": "故障设备数"}
+  ]
+}
