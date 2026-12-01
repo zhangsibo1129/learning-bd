@@ -1,0 +1,33 @@
+name: starrocks-lab
+
+services:
+  starrocks:
+    image: starrocks/allin1-ubuntu:3.3.3
+    container_name: starrocks-lab
+    ports:
+      - "127.0.0.1:19030:9030"   # MySQL 协议
+      - "127.0.0.1:18030:8030"   # FE HTTP（Stream Load）
+      - "127.0.0.1:18040:8040"   # BE HTTP（Stream Load）
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - starrocks_fe:/data/deploy/starrocks/fe/meta
+      - starrocks_be:/data/deploy/starrocks/be/storage
+      - ../../data/generated:/data/generated:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          mysql -h127.0.0.1 -P9030 -uroot -Nse "SHOW BACKENDS"
+          | grep -qw true
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+    restart: unless-stopped
+
+volumes:
+  starrocks_fe:
+  starrocks_be:
