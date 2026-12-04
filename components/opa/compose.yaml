@@ -1,0 +1,23 @@
+name: opa-lab
+
+services:
+  opa:
+    # OPA 官方镜像只发布 linux/amd64；在 Apple Silicon 上通过 Rosetta 运行
+    image: openpolicyagent/opa:1.9.0
+    platform: linux/amd64
+    container_name: opa-lab
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --log-level=info
+      - --watch
+      - /policies
+    ports:
+      - "127.0.0.1:18181:8181"
+    volumes:
+      # 策略目录只读挂载；--watch 会在文件变更后自动重载
+      - ./policies:/policies:ro
+    # 镜像基于 distroless，没有 /bin/sh、curl、wget，因此不能使用健康检查；
+    # 就绪判断交给 scripts/opa.sh health 轮询 GET /health。
+    restart: unless-stopped

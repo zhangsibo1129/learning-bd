@@ -1,0 +1,6 @@
+{
+  "alice": {"role": "maintainer", "factory_id": "FT-001"},
+  "bob": {"role": "admin", "factory_id": "*"},
+  "carol": {"role": "viewer", "factory_id": "FT-002"},
+  "dave": {"role": "finance", "factory_id": "*"}
+}

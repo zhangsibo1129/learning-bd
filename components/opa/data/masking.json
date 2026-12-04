@@ -1,0 +1,6 @@
+{
+  "admin": [],
+  "finance": [],
+  "maintainer": ["supplier_quote", "profit_margin"],
+  "viewer": ["purchase_cost", "supplier_quote", "profit_margin"]
+}
