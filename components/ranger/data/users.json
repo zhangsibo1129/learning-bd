@@ -1,0 +1,30 @@
+[
+  {
+    "name": "alice",
+    "firstName": "Alice",
+    "lastName": "Maintainer",
+    "password": "Alice@12345",
+    "groups": ["equipment_maintainer"]
+  },
+  {
+    "name": "carol",
+    "firstName": "Carol",
+    "lastName": "Viewer",
+    "password": "Carol@12345",
+    "groups": ["equipment_viewer"]
+  },
+  {
+    "name": "vendor01",
+    "firstName": "Vendor",
+    "lastName": "Contractor",
+    "password": "Vendor@12345",
+    "groups": ["equipment_contractor"]
+  },
+  {
+    "name": "svc_etl",
+    "firstName": "ETL",
+    "lastName": "Service",
+    "password": "EtlService@123",
+    "groups": []
+  }
+]

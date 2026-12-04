@@ -1,0 +1,122 @@
+[
+  {
+    "service": "equipment_hive",
+    "name": "equipment_table_access",
+    "description": "设备表访问策略：维护组看本厂、只读组看另一厂、承包商显式拒绝，ETL 账号可写",
+    "policyType": 0,
+    "isEnabled": true,
+    "resources": {
+      "database": {"values": ["equipment_platform"], "isExcludes": false, "isRecursive": false},
+      "table": {"values": ["equipment"], "isExcludes": false, "isRecursive": false},
+      "column": {"values": ["*"], "isExcludes": false, "isRecursive": false}
+    },
+    "policyItems": [
+      {
+        "accesses": [
+          {"type": "select", "isAllowed": true},
+          {"type": "update", "isAllowed": true}
+        ],
+        "users": ["svc_etl"],
+        "groups": [],
+        "conditions": [],
+        "delegateAdmin": false
+      }
+    ],
+    "denyPolicyItems": [
+      {
+        "accesses": [{"type": "select", "isAllowed": true}],
+        "users": [],
+        "groups": ["equipment_contractor"],
+        "conditions": [],
+        "delegateAdmin": false
+      }
+    ],
+    "allowExceptions": [],
+    "denyExceptions": [],
+    "dataMaskPolicyItems": [],
+    "rowFilterPolicyItems": [
+      {
+        "accesses": [{"type": "select", "isAllowed": true}],
+        "users": [],
+        "groups": ["equipment_maintainer"],
+        "conditions": [],
+        "delegateAdmin": false,
+        "rowFilterInfo": {"filterExpr": "factory_id = 'FT-001'"}
+      },
+      {
+        "accesses": [{"type": "select", "isAllowed": true}],
+        "users": [],
+        "groups": ["equipment_viewer"],
+        "conditions": [],
+        "delegateAdmin": false,
+        "rowFilterInfo": {"filterExpr": "factory_id = 'FT-002'"}
+      }
+    ],
+    "serviceType": "hive",
+    "options": {},
+    "validitySchedules": [],
+    "policyLabels": []
+  },
+  {
+    "service": "equipment_hive",
+    "name": "equipment_viewer_mask_cost",
+    "description": "只读用户看采购成本时使用哈希掩码",
+    "policyType": 0,
+    "isEnabled": true,
+    "resources": {
+      "database": {"values": ["equipment_platform"], "isExcludes": false, "isRecursive": false},
+      "table": {"values": ["equipment"], "isExcludes": false, "isRecursive": false},
+      "column": {"values": ["purchase_cost"], "isExcludes": false, "isRecursive": false}
+    },
+    "policyItems": [],
+    "denyPolicyItems": [],
+    "allowExceptions": [],
+    "denyExceptions": [],
+    "dataMaskPolicyItems": [
+      {
+        "accesses": [{"type": "select", "isAllowed": true}],
+        "users": [],
+        "groups": ["equipment_viewer"],
+        "conditions": [],
+        "delegateAdmin": false,
+        "dataMaskInfo": {"dataMaskType": "MASK_HASH", "valueExpr": ""}
+      }
+    ],
+    "rowFilterPolicyItems": [],
+    "serviceType": "hive",
+    "options": {},
+    "validitySchedules": [],
+    "policyLabels": []
+  },
+  {
+    "service": "equipment_hive",
+    "name": "equipment_viewer_mask_quote",
+    "description": "只读用户看不到供应商报价，直接返回 NULL",
+    "policyType": 0,
+    "isEnabled": true,
+    "resources": {
+      "database": {"values": ["equipment_platform"], "isExcludes": false, "isRecursive": false},
+      "table": {"values": ["equipment"], "isExcludes": false, "isRecursive": false},
+      "column": {"values": ["supplier_quote"], "isExcludes": false, "isRecursive": false}
+    },
+    "policyItems": [],
+    "denyPolicyItems": [],
+    "allowExceptions": [],
+    "denyExceptions": [],
+    "dataMaskPolicyItems": [
+      {
+        "accesses": [{"type": "select", "isAllowed": true}],
+        "users": [],
+        "groups": ["equipment_viewer"],
+        "conditions": [],
+        "delegateAdmin": false,
+        "dataMaskInfo": {"dataMaskType": "MASK_NULL", "valueExpr": ""}
+      }
+    ],
+    "rowFilterPolicyItems": [],
+    "serviceType": "hive",
+    "options": {},
+    "validitySchedules": [],
+    "policyLabels": []
+  }
+]

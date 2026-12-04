@@ -1,0 +1,12 @@
+{
+  "name": "equipment_hive",
+  "type": "hive",
+  "description": "设备管理平台的 Hive 服务实例，用于演示行过滤与列掩码策略",
+  "configs": {
+    "username": "hive",
+    "password": "hive",
+    "jdbc.driverClassName": "org.apache.hive.jdbc.HiveDriver",
+    "jdbc.url": "jdbc:hive2://localhost:10000/default"
+  },
+  "isEnabled": true
+}

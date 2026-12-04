@@ -1,0 +1,66 @@
+name: ranger-lab
+
+services:
+  ranger-db:
+    # Ranger 自己的元数据库，镜像内置 Ranger 所需的库和账号初始化脚本
+    image: apache/ranger-db:2.9.0
+    container_name: ranger-db
+    hostname: ranger-db.rangernw
+    environment:
+      POSTGRES_PASSWORD: "rangerR0cks!"
+      RANGER_DB_USER: rangeradmin
+      RANGER_DB_PASSWORD: "rangerR0cks!"
+    volumes:
+      - ranger-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "su -c 'pg_isready -q' postgres"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+    networks:
+      ranger:
+        aliases:
+          - ranger-db.rangernw
+
+  ranger-solr:
+    # 审计存储；启动时预建 ranger_audits collection
+    image: apache/ranger-solr:2.9.0
+    container_name: ranger-solr
+    hostname: ranger-solr.rangernw
+    command:
+      - solr-precreate
+      - ranger_audits
+      - /opt/solr/server/solr/configsets/ranger_audits/
+    ports:
+      - "127.0.0.1:18983:8983"
+    networks:
+      ranger:
+        aliases:
+          - ranger-solr.rangernw
+
+  ranger-admin:
+    image: apache/ranger:2.9.0
+    container_name: ranger-admin
+    hostname: ranger-admin.rangernw
+    environment:
+      POSTGRES_PASSWORD: "rangerR0cks!"
+      RANGER_DB_USER: rangeradmin
+      RANGER_DB_PASSWORD: "rangerR0cks!"
+    ports:
+      - "127.0.0.1:18080:6080"
+    depends_on:
+      ranger-db:
+        condition: service_healthy
+      ranger-solr:
+        condition: service_started
+    networks:
+      ranger:
+        aliases:
+          - ranger-admin.rangernw
+
+networks:
+  ranger:
+    name: ranger-lab-net
+
+volumes:
+  ranger-db:

@@ -1,0 +1,5 @@
+[
+  {"name": "equipment_maintainer", "description": "设备维护组，只能读本厂设备"},
+  {"name": "equipment_viewer", "description": "设备只读组，敏感列被掩码"},
+  {"name": "equipment_contractor", "description": "外部承包商组，禁止读取设备表"}
+]
