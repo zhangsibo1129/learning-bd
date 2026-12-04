@@ -1,0 +1,98 @@
+[
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD)",
+    "aspectName": "datasetProperties",
+    "value": {
+      "name": "equipment",
+      "description": "设备主数据，一条记录代表一台生产设备",
+      "customProperties": {},
+      "tags": [],
+      "__type": "DatasetProperties"
+    }
+  },
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD)",
+    "aspectName": "schemaMetadata",
+    "value": {
+      "schemaName": "equipment",
+      "platform": "urn:li:dataPlatform:postgres",
+      "version": 0,
+      "hash": "",
+      "platformSchema": {
+        "com.linkedin.schema.OtherSchema": {
+          "rawSchema": ""
+        }
+      },
+      "fields": [
+        {
+          "fieldPath": "equipment_id",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "设备唯一编号"
+        },
+        {
+          "fieldPath": "name",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(128)",
+          "description": "设备名称"
+        },
+        {
+          "fieldPath": "model",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(64)",
+          "description": "设备型号"
+        },
+        {
+          "fieldPath": "factory_id",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "所属工厂编号"
+        },
+        {
+          "fieldPath": "status",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "运行状态：RUNNING/IDLE/FAULT/MAINTENANCE"
+        },
+        {
+          "fieldPath": "purchase_cost",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.NumberType": {}
+            }
+          },
+          "nativeDataType": "numeric(12,2)",
+          "description": "采购成本，敏感字段"
+        }
+      ]
+    }
+  }
+]

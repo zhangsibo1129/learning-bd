@@ -1,0 +1,117 @@
+[
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD)",
+    "aspectName": "upstreamLineage",
+    "value": {
+      "upstreams": [
+        {
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD)",
+          "type": "TRANSFORMED",
+          "auditStamp": {
+            "time": 0,
+            "actor": "urn:li:corpuser:datahub"
+          }
+        }
+      ],
+      "fineGrainedLineages": [
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD),equipment_id)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),equipment_id)"
+          ],
+          "confidenceScore": 1.0
+        },
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD),name)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),name)"
+          ],
+          "confidenceScore": 1.0
+        },
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD),factory_id)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),factory_id)"
+          ],
+          "confidenceScore": 1.0
+        },
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment,PROD),status)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),status)"
+          ],
+          "confidenceScore": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD)",
+    "aspectName": "upstreamLineage",
+    "value": {
+      "upstreams": [
+        {
+          "dataset": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD)",
+          "type": "TRANSFORMED",
+          "auditStamp": {
+            "time": 0,
+            "actor": "urn:li:corpuser:datahub"
+          }
+        }
+      ],
+      "fineGrainedLineages": [
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),factory_id)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD),factory_id)"
+          ],
+          "confidenceScore": 1.0
+        },
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),equipment_id)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD),equipment_count)"
+          ],
+          "confidenceScore": 1.0
+        },
+        {
+          "upstreamType": "FIELD_SET",
+          "downstreamType": "FIELD",
+          "upstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD),status)"
+          ],
+          "downstreams": [
+            "urn:li:schemaField:(urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD),fault_count)"
+          ],
+          "confidenceScore": 1.0
+        }
+      ]
+    }
+  }
+]

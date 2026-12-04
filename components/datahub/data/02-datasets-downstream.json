@@ -1,0 +1,150 @@
+[
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD)",
+    "aspectName": "datasetProperties",
+    "value": {
+      "name": "equipment_clean",
+      "description": "Flink 清洗后的设备明细，过滤异常温度",
+      "customProperties": {},
+      "tags": [],
+      "__type": "DatasetProperties"
+    }
+  },
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_clean,PROD)",
+    "aspectName": "schemaMetadata",
+    "value": {
+      "schemaName": "equipment_clean",
+      "platform": "urn:li:dataPlatform:postgres",
+      "version": 0,
+      "hash": "",
+      "platformSchema": {
+        "com.linkedin.schema.OtherSchema": {
+          "rawSchema": ""
+        }
+      },
+      "fields": [
+        {
+          "fieldPath": "equipment_id",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "设备唯一编号"
+        },
+        {
+          "fieldPath": "name",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(128)",
+          "description": "设备名称"
+        },
+        {
+          "fieldPath": "factory_id",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "所属工厂编号"
+        },
+        {
+          "fieldPath": "status",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "运行状态"
+        },
+        {
+          "fieldPath": "temperature",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.NumberType": {}
+            }
+          },
+          "nativeDataType": "double",
+          "description": "最近温度"
+        }
+      ]
+    }
+  },
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD)",
+    "aspectName": "datasetProperties",
+    "value": {
+      "name": "equipment_fault_summary",
+      "description": "按工厂聚合的设备数量与故障数量",
+      "customProperties": {},
+      "tags": [],
+      "__type": "DatasetProperties"
+    }
+  },
+  {
+    "entityType": "dataset",
+    "entityUrn": "urn:li:dataset:(urn:li:dataPlatform:postgres,equipment_platform.public.equipment_fault_summary,PROD)",
+    "aspectName": "schemaMetadata",
+    "value": {
+      "schemaName": "equipment_fault_summary",
+      "platform": "urn:li:dataPlatform:postgres",
+      "version": 0,
+      "hash": "",
+      "platformSchema": {
+        "com.linkedin.schema.OtherSchema": {
+          "rawSchema": ""
+        }
+      },
+      "fields": [
+        {
+          "fieldPath": "factory_id",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.StringType": {}
+            }
+          },
+          "nativeDataType": "varchar(32)",
+          "description": "所属工厂编号"
+        },
+        {
+          "fieldPath": "equipment_count",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.NumberType": {}
+            }
+          },
+          "nativeDataType": "bigint",
+          "description": "设备总数"
+        },
+        {
+          "fieldPath": "fault_count",
+          "nullable": true,
+          "type": {
+            "type": {
+              "com.linkedin.schema.NumberType": {}
+            }
+          },
+          "nativeDataType": "bigint",
+          "description": "故障设备数"
+        }
+      ]
+    }
+  }
+]

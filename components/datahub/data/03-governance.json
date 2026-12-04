@@ -1,0 +1,40 @@
+[
+  {
+    "entityType": "tag",
+    "entityUrn": "urn:li:tag:Confidential.Cost",
+    "aspectName": "tagProperties",
+    "value": {
+      "name": "Confidential.Cost",
+      "description": "成本、采购价格等敏感字段"
+    }
+  },
+  {
+    "entityType": "glossaryNode",
+    "entityUrn": "urn:li:glossaryNode:Manufacturing",
+    "aspectName": "glossaryNodeInfo",
+    "value": {
+      "name": "Manufacturing",
+      "definition": "制造业务统一术语"
+    }
+  },
+  {
+    "entityType": "glossaryTerm",
+    "entityUrn": "urn:li:glossaryTerm:Manufacturing.EquipmentStatus",
+    "aspectName": "glossaryTermInfo",
+    "value": {
+      "name": "EquipmentStatus",
+      "definition": "设备运行状态：RUNNING/IDLE/FAULT/MAINTENANCE",
+      "termSource": "INTERNAL",
+      "parentNode": "urn:li:glossaryNode:Manufacturing"
+    }
+  },
+  {
+    "entityType": "domain",
+    "entityUrn": "urn:li:domain:Manufacturing",
+    "aspectName": "domainProperties",
+    "value": {
+      "name": "Manufacturing",
+      "description": "制造域：工厂、设备、工单"
+    }
+  }
+]
